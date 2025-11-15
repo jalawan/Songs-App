@@ -48,73 +48,196 @@ const Songstolisten = () => {
         } 
     };
     return (
-      <div style={{
-        //background:'white',
-        width:'1300px',
-        margin:'0',
-        padding:'0',
-        fontFamily:'Arial, sans-serif',
-        minHeight:'100vh',
-        justifyContent:'center',
-        alignItems:'center'
-      }}>
-        <div style={{
-          padding:'5px',
-          background:'lightblue',
-          textAlign:'center'
-        }}>
-            <h1>Songs to Listen</h1>
-            <form onSubmit={handleSubmit(handleAddSong)}>
-                <input
-                    {...register('song_name', { required: 'Song name is required' })}
-                    placeholder="Song Name"
-                />
-                {errors.song_name && <p>{errors.song_name.message}</p>}
-                <input
-                    {...register('release_date', { required: 'Release date is required' })}
-                    type="date"
-                    placeholder="Release Date"
-                />
-                {errors.release_date && <p>{errors.release_date.message}</p>}
-                <button type="submit" disabled={isAdding}>
-                    {isAdding ? 'Adding...' : 'Add Song'}
-                </button> 
+      <div
+          style={{
+            width: "100%",
+            margin: "0 auto",
+            padding: "0",
+            fontFamily: "Arial, sans-serif",
+            minHeight: "100vh",
+            background: "#f2f7ff",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "flex-start",
+            paddingTop: "20px",
+            paddingBottom: "40px",
+          }}
+        >
+          <div
+            style={{
+              width: "95%",
+              maxWidth: "600px", 
+              background: "white",
+              padding: "20px",
+              borderRadius: "16px",
+              boxShadow: "0 4px 15px rgba(0,0,0,0.1)",
+            }}
+          >
+            <h1
+              style={{
+                textAlign: "center",
+                color: "#004e92",
+                marginBottom: "20px",
+              }}
+            >
+              🎵 Songs To Listen
+            </h1>
+
+            {/* Add Song Form */}
+            <form
+              onSubmit={handleSubmit(handleAddSong)}
+              style={{
+                display: "flex",
+                flexDirection: "column",
+                gap: "12px",
+                width: "100%",
+              }}
+            >
+              <input
+                {...register("song_name", { required: "Song name is required" })}
+                placeholder="Enter song name"
+                style={{
+                  padding: "12px",
+                  borderRadius: "8px",
+                  border: "1px solid #ccc",
+                  fontSize: "16px",
+                  width: "100%",
+                  boxSizing: "border-box",
+                }}
+              />
+              {errors.song_name && (
+                <p style={{ color: "red", fontSize: "14px" }}>{errors.song_name.message}</p>
+              )}
+
+              <input
+                {...register("release_date", { required: "Release date is required" })}
+                type="date"
+                style={{
+                  padding: "12px",
+                  borderRadius: "8px",
+                  border: "1px solid #ccc",
+                  fontSize: "16px",
+                  width: "100%",
+                  boxSizing: "border-box",
+                }}
+              />
+              {errors.release_date && (
+                <p style={{ color: "red", fontSize: "14px" }}>{errors.release_date.message}</p>
+              )}
+
+              <button
+                type="submit"
+                disabled={isAdding}
+                style={{
+                  padding: "12px",
+                  borderRadius: "8px",
+                  background: isAdding ? "#7da7ff" : "#004e92",
+                  color: "white",
+                  fontSize: "16px",
+                  border: "none",
+                  cursor: "pointer",
+                  fontWeight: "bold",
+                  width: "100%",
+                }}
+              >
+                {isAdding ? "Adding..." : "Add Song"}
+              </button>
             </form>
 
             {/* Song List */}
-            <div>
-            {isLoading ? (
-                <p>Loading songs...</p>
-            ) : error ? (
-                <p>Error loading songs</p>
-            ) : ( 
-              songs?.length === 0 ? (
-                <p>No songs available. Please add some songs.</p>
+            <div style={{ marginTop: "30px", width: "100%" }}>
+              {isLoading ? (
+                <p style={{ textAlign: "center" }}>⏳ Loading songs...</p>
+              ) : error ? (
+                <p style={{ textAlign: "center", color: "red" }}>Error loading songs</p>
+              ) : songs?.length === 0 ? (
+                <p style={{ textAlign: "center", color: "#777" }}>
+                  No songs yet — add your first song 🎶
+                </p>
               ) : (
                 songs?.map((song) => (
-                  <div key ={song.song_id} style={{border:'1px solid gray', margin:'10px', padding:'10px'}}>
-                    <h3>{song.song_name}</h3>
-                    <p>Release Date: {song.release_date}</p>
-                    <p>Listened: {song.is_listened ? 'Yes' : 'No'}</p>
-                    <button 
-                      onClick={() => handleToggleListened(song.song_id, song.is_listened)}
-                      disabled={isToggling}
+                  <div
+                    key={song.song_id}
+                    style={{
+                      border: "1px solid #e0e0e0",
+                      padding: "16px",
+                      marginBottom: "15px",
+                      borderRadius: "12px",
+                      background: "#fafcff",
+                      boxShadow: "0 2px 8px rgba(0,0,0,0.05)",
+                      width: "100%",
+                      boxSizing: "border-box",
+                    }}
+                  >
+                    <h3 style={{ marginBottom: "8px", color: "#003b6f" }}>
+                      {song.song_name}
+                    </h3>
+                    <p style={{ margin: "6px 0", color: "#555" }}>
+                      📅 Release Date: {song.release_date}
+                    </p>
+                    <p style={{ margin: "6px 0", color: "#555" }}>
+                      🎧 Listened:{" "}
+                      <b style={{ color: song.is_listened ? "green" : "red" }}>
+                        {song.is_listened ? "Yes" : "No"}
+                      </b>
+                    </p>
+
+                    {/* Buttons become stacked on mobile */}
+                    <div
+                      style={{
+                        display: "flex",
+                        flexDirection: window.innerWidth < 500 ? "column" : "row",
+                        gap: "10px",
+                        marginTop: "12px",
+                      }}
                     >
-                      {isToggling ? 'Updating...' : song.is_listened ? 'Mark as Unlistened' : 'Mark as Listened'}
-                    </button>
-                    <button 
-                      onClick={() => handleDeleteSong(song.song_id)}
-                      disabled={isDeleting}
-                    >
-                      {isDeleting ? 'Deleting...' : 'Delete'}
-                    </button>
+                      <button
+                        onClick={() => handleToggleListened(song.song_id, song.is_listened)}
+                        disabled={isToggling}
+                        style={{
+                          flex: 1,
+                          padding: "10px",
+                          borderRadius: "8px",
+                          border: "none",
+                          cursor: "pointer",
+                          color: "white",
+                          background: song.is_listened ? "#ff9800" : "#008000",
+                          fontWeight: "bold",
+                        }}
+                      >
+                        {isToggling
+                          ? "Updating..."
+                          : song.is_listened
+                          ? "Mark Unlistened"
+                          : "Mark Listened"}
+                      </button>
+
+                      <button
+                        onClick={() => handleDeleteSong(song.song_id)}
+                        disabled={isDeleting}
+                        style={{
+                          flex: 1,
+                          padding: "10px",
+                          borderRadius: "8px",
+                          border: "none",
+                          cursor: "pointer",
+                          color: "white",
+                          background: "#d32f2f",
+                          fontWeight: "bold",
+                        }}
+                      >
+                        {isDeleting ? "Deleting..." : "Delete"}
+                      </button>
+                    </div>
                   </div>
                 ))
-              )
-            )}
+              )}
             </div>
-        </div>
-    </div>
+          </div>
+      </div>
+
+
+
     );
 };
 export default Songstolisten;

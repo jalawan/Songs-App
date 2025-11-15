@@ -1,12 +1,17 @@
 import  {Provider} from 'react-redux'
 import { store } from './app/store'
 import Songstolisten from './components/Songstolisten'
+import MoodChanger from './components/moodChanger'
+import Counter from './components/Counter'
 
 
 function App() {
   return (
     <Provider store={store}>
       <Songstolisten />
+      <MoodChanger/>
+      <hr/>
+      <Counter/>
     </Provider>
   )
 }

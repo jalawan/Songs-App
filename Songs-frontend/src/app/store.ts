@@ -1,5 +1,7 @@
 import  { configureStore } from '@reduxjs/toolkit';
 import { songsApi } from '../features/SongsApi';
+import moodchangerSlice from '../features/moodchangerSlice';
+import counterReducer from '../features/counterSlice';
 
 
 export const store = configureStore({
@@ -7,6 +9,9 @@ export const store = configureStore({
         // Add the generated reducer as a specific top-level slice
         [songsApi.reducerPath]: songsApi.reducer,  
         //keeping your existing Sclice for any local state 
+
+        counter: counterReducer,
+        moodChanger: moodchangerSlice
     },
     // Adding the api middleware enables caching, invalidation, polling,
     middleware: (getDefaultMiddleware) =>
